@@ -1,0 +1,35 @@
+import React, { useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import WeatherDashboard from './WeatherDashboard';
+import './WeatherAppRQ.css';
+
+// Crear el cliente de React Query
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
+
+const WeatherAppRQ = ({ onBack }) => {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <div className="weather-app-rq">
+        <div className="container">
+          <div className="version-switcher">
+            <h1>Weather App - React Query + TypeScript</h1>
+            <button className="back-button" onClick={onBack}>
+              ← Volver a Vanilla React
+            </button>
+          </div>
+          
+          <WeatherDashboard />
+        </div>
+      </div>
+    </QueryClientProvider>
+  );
+};
+
+export default WeatherAppRQ;
